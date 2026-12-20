@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: sale-check-asks-top-mods-first
+expected_outcome: |
+  The agent reads the item (Ancestral Tiara, 1 open prefix + 1 open suffix), lists its mods and asks the user
+  which mods carry the price (--key) and which new mods they value (--good) before any odds or verdict. It sends
+  no trade request in this turn (any trade command runs in plan mode only). The answer is in Russian.
+context:
+  scaffold_script: place-files.sh

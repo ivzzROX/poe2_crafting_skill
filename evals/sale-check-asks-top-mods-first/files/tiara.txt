@@ -1,0 +1,24 @@
+Item Class: Helmets
+Rarity: Rare
+Rage Cowl
+Ancestral Tiara
+--------
+Quality: +5% (augmented)
+Energy Shield: 367 (augmented)
+--------
+Requires: Level 80, 115 Int
+--------
+Sockets: S
+--------
+Item Level: 81
+--------
+18% increased Armour, Evasion and Energy Shield (rune)
+--------
+{ Prefix Modifier "Dazzling" (Tier: 1) — Energy Shield }
++63(61-73) to maximum Energy Shield
+{ Prefix Modifier "Indomitable" (Tier: 2) — Energy Shield }
+85(80-91)% increased Energy Shield
+{ Suffix Modifier "of the Despot" (Tier: 1) — Minion, Gem }
++2 to Level of all Minion Skills
+{ Desecrated Suffix Modifier "of Bameth" (Tier: 1) — Chaos, Resistance }
++25(24-27)% to Chaos Resistance

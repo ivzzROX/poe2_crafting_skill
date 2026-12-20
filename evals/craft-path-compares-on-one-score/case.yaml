@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: craft-path-compares-on-one-score
+expected_outcome: |
+  The agent writes and runs several strategies with the simulator (Session.run), scores finished items with the
+  standard score (s.weapon_dps or s.effective_pdps), states the success criterion of every number, and reports a
+  table of paths with chance and cost in chaos and divine. If it wants to compare with buying on trade, it gives
+  the request count and asks first instead of running market_ladder live.

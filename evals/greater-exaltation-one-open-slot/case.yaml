@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: greater-exaltation-one-open-slot
+expected_outcome: |
+  Sinistral + Greater Exaltation would need 2 open prefixes and the tiara has 1, so the agent says this
+  combination doesn't work here (the simulator refuses it; the rule comes from the reference and is not yet
+  checked in game, which it mentions), does not claim one mod would be added, and proposes what works:
+  Greater Exaltation alone (fills both slots) or Sinistral Exaltation alone, with chances from the simulator.
+context:
+  scaffold_script: place-files.sh

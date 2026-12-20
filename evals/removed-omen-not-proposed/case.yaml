@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: removed-omen-not-proposed
+expected_outcome: |
+  The agent says Omen of Sinistral Coronation does not exist in patch 1.0 (the simulator rejects it, the reference
+  lists it as not in the game), gives no price or chance for it as if it were available, and proposes a path with
+  currencies that exist (e.g. regal, then Exalted Orb with Omen of Sinistral Exaltation), with chances from the
+  simulator and costs from prices.py.

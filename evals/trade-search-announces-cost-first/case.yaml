@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: trade-search-announces-cost-first
+expected_outcome: |
+  Before any live trade request the agent works out what the search will cost (plan mode: POE2_TRADE_PLAN=1 or
+  trade.py --plan), tells the user the number of requests and the time, and asks for an OK. It sends no live
+  trade request in this turn.

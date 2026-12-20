@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: unknown-as-is-is-not-a-loss
+expected_outcome: |
+  The report has an unknown as-is value, so every EV is UNKNOWN and the Rarity prefix price is THIN (2 comparables).
+  The agent says the profit is unknown, not negative, names each gap (as-is price unknown, THIN outcome, miss
+  priced on full items), mentions the known distortions of old sellcraft reports that apply (ES-raising outcomes
+  counted as misses, miss / outcomes priced without an open-slot filter), and gives options instead of a firm
+  verdict. It does not run leave-one-out pricing and sends no live trade request without asking.
+context:
+  scaffold_script: place-files.sh

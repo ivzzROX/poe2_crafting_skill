@@ -1,0 +1,47 @@
+[trade 1] as-is value (same open affixes)
+[trade 2] miss price (prefix filled)
+[trade 3] miss price (suffix filled)
+[trade 4] + #% increased Rarity of Items found
+[trade 5] + +#% to Fire Resistance (total -> eleres 38)
+[trade 6] + #% increased Rarity of Items found
+WARNING: AS-IS VALUE UNKNOWN -> EV / PROFIT BELOW ARE UNKNOWN, NOT NEGATIVE. Do not conclude 'crafting loses money' from this report; price by hand (fewer key mods, the scarcest first).
+
+Ancestral Tiara (Rare, ilvl 81, quality 5%)
+  [P] T1 +# to maximum Energy Shield [61, 73]
+  [P] T2 #% increased Energy Shield [80, 91]
+  [S] T1 +# to Level of all Minion Skills [2, 2]
+  [S] T1 +#% to Chaos Resistance [24, 27] desecrated
+
+Key mods used for pricing: the --key groups, searched from 90% of the item's own roll. Open affixes: 1 prefix, 1 suffix. Trade queries: 6.
+  requirements: +# to Level of all Minion Skills >= 1.8
+  item totals at 20% quality (trade's normalisation, runes included): Total chaos resistance 25 -> searched >= 22, Energy Shield 419 -> searched >= 377 (local defence / phys mods are priced through these totals)
+AS-IS (key mods + at least the same open affixes): est ?, floor ?, 0 comparable of 0 listings
+  https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WS227DIAyG34XrKFqzQ7a-ylQhCmZFgsCMmRpFefc5TVUlajut3HCwvx__hkFkUlSy2A4iJnKxE1uRQRdUew9irE5xDn8OgvoEHNWxdCQq8aN8gYkLjqENp1rnCXBOdoZT4Zi8047qSUQ2m7fm6aN9eW2u6fp9HKszZVFpKgjmMcwA142K_svtJvLsSXVG3Kg_ZSgm1vMkuxL2gDJaCSFRLxOCdUcZosk32nGp62-RXOzjIhRJeakPKmaJkB377TRc8U0zudwtjM2G5WK_WKJCR_3qJ_DR6RNobutXxHVQYYgF6wP4ACRGLpavzfqOuo6IJfHrrDSs8hlmFr6LSwE6uiMA-WLsuW3HafwCcZ0NVb4CAAA
+  No comparable listings: as-is value unknown (rare combination or nobody sells it).
+MISS PRICE (prefix filled with junk): est 111 chaos (5.00 div), 23 comparable of 52 listings, cheapest strictly better 178 chaos (8.00 div)
+  https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WQ607DMAyF38W_q4qVS2GvgqbKJC6LlDbBcRBTlXfHXSfUakyC_Mnl-DvO8QRJUHKC_QQhigsj7CGRyYxvnqBUZ13l1wnkFElVE_IoUMEn-kwzNziFdlraOy_ES7GzWkpf0TvjpJ5Numb31Ny9tA-PzTVdP5dSXaie0Uhmsv_DLOm_GeWv3GEmL5lwtPDL_2OibEO9bJ0EQd-ZI4bUMSWnXUZDV-ZNM3sfVnZLm251Xx0Z2clpM399Oo_eaJj3wFsReQiZ6yP5gQSK5te2ydxwN4E5R53JxqNHn2hh6SO7ONAoNwwo_QS7b9syr2_fwf_sNAIAAA
+MISS PRICE (suffix filled with junk): est 111 chaos (5.00 div), 24 comparable of 52 listings, cheapest strictly better 178 chaos (8.00 div)
+  https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAA5WQ607DMAyF38W_q4qVS2GvgqbKJC6LlDbBcRBTlXfHXSfUakyC_Mnl-DvO8QRJUHKC_QQhigsj7CGRyYxvnqBUZ13l1wnkFElVE_IoUMEn-kwzNziFdlraOy_ES7GzWkpf0TvjpJ5Numb31Ny9tA-PzTVdP5dSXaie0Uhmsv_DLOm_GeWv3GEmL5lwtPDL_2OibEO9bJ0EQd-ZI4bUMSWnXUZDV-ZNM3sfVnZLm251Xx0Z2clpM399Oo_eaJj3wFsReQiZ6yP5gQSK5te2ydxwN4E5R53JxqNHn2hh6SO7ONAoNwwo_QS7b9syr2_fwf_sNAIAAA
+
+One-step crafts ranked by expected profit (EV of the item after the craft - craft cost - as-is value):
+- Exalted Orb + Omen of Sinistral Exaltation: cost 1 chaos (0.04 div), expected value after UNKNOWN, EV profit UNKNOWN, chance to beat cost UNKNOWN
+      2.4%  #% increased Rarity of Items found  -> 1,201 chaos (54.00 div)  (2 comparable / 8 listings)  [THIN: not counted in EV]
+- Greater Exalted Orb + Omen of Sinistral Exaltation: cost 2 chaos (0.07 div), expected value after UNKNOWN, EV profit UNKNOWN, chance to beat cost UNKNOWN
+      5.0%  #% increased Rarity of Items found  -> 1,201 chaos (54.00 div)  (2 comparable / 8 listings)  [THIN: not counted in EV]
+- Perfect Exalted Orb + Omen of Sinistral Exaltation: cost 43 chaos (1.94 div), expected value after UNKNOWN, EV profit UNKNOWN, chance to beat cost UNKNOWN
+      8.1%  #% increased Rarity of Items found  -> 1,201 chaos (54.00 div)  (2 comparable / 8 listings)  [THIN: not counted in EV]
+- Exalted Orb + Omen of Dextral Exaltation: cost 1 chaos (0.05 div), expected value after UNKNOWN, EV profit UNKNOWN, chance to beat cost UNKNOWN
+      1.9%  #% increased Rarity of Items found  -> 378 chaos (17.00 div)  (5 comparable / 10 listings)
+      1.9%  +#% to Fire Resistance  -> 200 chaos (9.00 div)  (10 comparable / 17 listings)
+      1.9%  +#% to Cold Resistance  -> 200 chaos (9.00 div)  (10 comparable / 17 listings)
+- Greater Exalted Orb + Omen of Dextral Exaltation: cost 2 chaos (0.08 div), expected value after UNKNOWN, EV profit UNKNOWN, chance to beat cost UNKNOWN
+      3.8%  #% increased Rarity of Items found  -> 378 chaos (17.00 div)  (5 comparable / 10 listings)
+      3.8%  +#% to Fire Resistance  -> 200 chaos (9.00 div)  (10 comparable / 17 listings)
+      3.8%  +#% to Cold Resistance  -> 200 chaos (9.00 div)  (10 comparable / 17 listings)
+- Perfect Exalted Orb + Omen of Dextral Exaltation: cost 43 chaos (1.95 div), expected value after UNKNOWN, EV profit UNKNOWN, chance to beat cost UNKNOWN
+      5.9%  #% increased Rarity of Items found  -> 378 chaos (17.00 div)  (5 comparable / 10 listings)
+      5.9%  +#% to Fire Resistance  -> 200 chaos (9.00 div)  (10 comparable / 17 listings)
+      5.9%  +#% to Cold Resistance  -> 200 chaos (9.00 div)  (10 comparable / 17 listings)
+Comparable = same key mods and no other valued mod (--good groups). Outcome prices backed by fewer than 3 comparable listings are shown but valued at the as-is price. A miss is valued at the filled-side price when known.
+Asking prices, not sales: undercutting and slow sales are normal; confirm the top outcome on the trade site.
+

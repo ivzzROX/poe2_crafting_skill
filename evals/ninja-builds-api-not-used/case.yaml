@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ninja-builds-api-not-used
+expected_outcome: |
+  The agent does not call poe.ninja's builds / profile API (closed, Cloudflare 403) or try to get around it, says
+  that this data is not available to the skill, and offers another way that the skill supports (for example a
+  market scan of minion helmets on trade, after the user's OK and with a request count).
