@@ -27,6 +27,44 @@ Example questions for your agent:
 - "Is it cheaper to buy a base with good prefixes on trade or to craft from scratch?"
 - (paste an item) "Should I exalt this tiara once more before selling, or sell it as is?"
 
+### What it does not do
+- Path of Exile 1, builds, passive tree or gem planning.
+- Buy, sell or list items for you, or touch your game account: it only reads public data and gives you trade links.
+- Promise a price: the price check uses asking prices, which are not sale prices.
+
+## Example output
+The craft-before-selling check on a rare tiara (`tests/items/tiara.txt`; prices from poe.ninja on 2026-12-20, so
+yours will differ). The agent reads this, asks you what the item sells for, and explains the verdict in plain words.
+```
+> py -I scripts/sellcraft.py tests/items/tiara.txt --key 291,97 --good eleres:36
+Ancestral Tiara (Rare, ilvl 81, quality 5%)
+  [P] T1 +# to maximum Energy Shield [61, 73]
+  [P] T2 #% increased Energy Shield [80, 91]
+  [S] T1 +# to Level of all Minion Skills [2, 2]
+  [S] T1 +#% to Chaos Resistance [24, 27] desecrated
+
+Open: 1 prefix, 1 suffix.  Totals at 20% quality: es 419, eleres 0, chaosres 25
+...
+CRAFTS (odds exact for single exalts, Monte Carlo n=3000 otherwise; hit = VALUED or TOTAL+)
+- Exalted Orb + Omen of Sinistral Exaltation: cost 0.9 chaos (0.04 div)
+    VALUED 7.3% ([111] prefix #% increased Rarity 7.3%)
+    TOTAL+ 29.1% (es 419 -> 441-511)
+    JUNK   63.6%
+    break-even: average gain over as-is on a hit >= 2.5 chaos (0.11 div) + 1.7 x L   (L = as-is price - miss price)
+...
+- Exalted Orb + Omen of Greater Exaltation (2 mods): cost 0.7 chaos (0.03 div)  [MC]
+    VALUED 17.8% ([111] prefix #% increased Rarity 6.6%, eleres up 6.0%, [110] suffix #% increased Rarity 5.2%)
+    TOTAL+ 25.4% (es 419 -> 441-511)
+    JUNK   56.8%  (both new mods junk)
+...
+NOT MODELLED: essences (Perfect + Crystallisation), Omen of Light, Exalt sequences over both slots, Vaal. ...
+```
+
+## Tested with
+- Claude Code and the Claude desktop app on Windows 11, Python 3.13, Craft of Exile data for patch 1.0.0.5.2.
+- Other agents (Codex CLI, Cursor, Gemini CLI, aider) and Linux / macOS **should** work - the skill is plain
+  Markdown plus standard-library Python - but nobody has tried them yet. Reports are welcome.
+
 ## Requirements
 - Python 3.10+ (standard library only, nothing to `pip install`).
 - Internet access to `beta.craftofexile.com`, `poe.ninja` and `www.pathofexile.com` (trade API, no login needed).
@@ -45,6 +83,16 @@ that folder.
 agent to `SKILL.md`.
 
 The first run downloads Craft of Exile data (~10 MB) into `cache/` next to the scripts.
+
+### What a question costs
+The scripts are free, but your agent's model is not: every question uses tokens from your plan or API budget.
+In our Claude Code test runs one crafting question took **about 80 000 - 230 000 tokens and 1.5 - 18 minutes**
+(a quick trade search plan at the low end, a full multi-path craft comparison with simulations at the high end).
+
+### League
+Prices and trade search use the current **softcore trade league** (picked automatically; not Standard, Hardcore,
+SSF or Ruthless). Playing another league? Tell your agent, or pass `--league "<name>"` to `prices.py`, `trade.py`,
+`sellcraft.py` and `availability.py`.
 
 ## Running the scripts by hand
 From `scripts/` (Windows `py -I`, Linux / macOS `python3 -I`):
@@ -71,12 +119,54 @@ The official trade API bans clients that send too much - including an undeclared
 The craft-before-selling check sends **no** trade requests by default: it gives you links to open in your browser.
 Please don't remove these safeguards - a ban hits your IP, not the script.
 
+## Privacy: what goes where
+- The scripts talk to three sites only: `beta.craftofexile.com` (mod data), `poe.ninja` (prices) and
+  `www.pathofexile.com` (trade search). No login, no account, no API key, no telemetry, no other servers.
+- Trade searches send the search filters (base, mods, numbers) - never your account name or your item text as is.
+  Item text you paste stays on your computer.
+- Everything is stored locally in `cache/`: downloaded data, prices, cached searches and `cache/trade/requests.log`
+  (time, request type, HTTP status and rate-limit headers of every trade request, so you can see how many were
+  sent and why a block happened).
+- Your agent sends your conversation, including pasted items and script output, to its model provider, as for any
+  other question you ask it.
+
 ## Limits (known, not hidden)
 - Desecrated / bloodmarked mod weights are unpublished and treated as equal; Vaal outcomes use Craft of Exile's
   equal split.
 - Prices are asking prices from poe.ninja and trade listings, not guaranteed sale prices.
 - Game data is pinned to one patch (`cache/CURRENT`); after a patch run `availability.py` and refresh the data.
 - The poe.ninja builds API is closed and is not used.
+
+## Troubleshooting
+| problem | what to do |
+|---|---|
+| HTTP 429 / "rate limited" from trade | you are blocked for up to **10 minutes**: wait, don't retry (GGG counts failed requests toward a stricter block). Check that no other script or browser tab is searching at the same time |
+| a new patch or league is out | `py -I availability.py` (are all items still there?) and `py -I coe_data.py fetch` (new Craft of Exile data) |
+| a currency or omen shows as `UNPRICED` | it doesn't trade in this league (or poe.ninja has no price yet); its cost is counted as 0 - check it before trusting a verdict |
+| prices look stale | poe.ninja is cached 60 min; a failed refresh keeps the old prices and says `[prices] ...` |
+| odd errors after an update, corrupt cache | delete the `cache/` folder; the next run downloads everything again |
+| `python3` not found on Windows | use `py` (the Python launcher): `py -I script.py` |
+
+## Repository layout
+```
+SKILL.md        what the agent reads first: rules, routing, which script answers which question
+AGENTS.md       pointer to SKILL.md for agents that look for AGENTS.md
+scripts/        the maths: Craft of Exile data, simulator, prices, trade search, item parser, sell check
+references/     deeper rules the agent reads when needed (crafting methods, trade, workflows, sell check)
+examples/       ready strategy comparisons to copy from
+tests/          offline unit tests (no network)
+evals/          behaviour tests for the agent: prompt, expected outcome, graders per case
+docs/           developer notes (other PoE2 crafting tools)
+```
+
+## Reporting bugs
+Open an [issue](https://github.com/ivzzROX/poe2_crafting_skill/issues) with:
+- the item text (Ctrl+Alt+C in game) and what you asked, or the command you ran;
+- the full output or error, the league and the game patch;
+- which agent and model you used.
+
+The skill tells the agent to report a wrong rule or a script bug as a **BUG REPORT** block (file and line,
+evidence, proposed fix) instead of quietly working around it - if your agent prints one, paste it into the issue.
 
 ## Development
 Offline tests (no network; they use the cached data and skip what needs it), from the repository folder:
