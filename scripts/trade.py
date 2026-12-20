@@ -676,13 +676,25 @@ class Trade:
 
     # ------------------------------------------------------------ listing -> simulator item
     def _index(self, cls):
+        """(affix name, level, side) -> [mod ids]. A list: desecrated mods share one name and level per side
+        (Amanamu's / Ulaman's / Kurgal's, lvl 65: three different prefixes on a Reaping Staff), so parse() picks
+        among them by the line text (_pick)."""
         if cls not in self._mod_index:
             idx = {}
             for gid, g in self.e.class_groups(cls).items():
                 for mid, lo, hi, w in g["tiers"]:
-                    idx[(_clean(self.coe.t(self.coe.mods[mid]["label"])), lo, g["type"])] = mid
+                    idx.setdefault((_clean(self.coe.t(self.coe.mods[mid]["label"])), lo, g["type"]), []).append(mid)
             self._mod_index[cls] = idx
         return self._mod_index[cls]
+
+    def _pick(self, cands, line):
+        """The candidate whose mod text contains the listing line (numbers ignored); None if that is ambiguous.
+        One candidate is taken as is (the name + level + side match is enough)."""
+        if len(cands) <= 1:
+            return cands[0] if cands else None
+        want = _clean(line.get("description", ""))
+        hit = [c for c in cands if want and want in _clean(self.coe.mod_text(self.coe.mods[c]))]
+        return hit[0] if len(hit) == 1 else None
 
     def _essence_index(self, cls):
         """(name, level, side) -> [essence-only mod ids] (essences, alloys). Several Perfect essences share one key
@@ -729,18 +741,16 @@ class Trade:
                     if side is None or sig in seen:
                         continue
                     seen.add(sig)
-                    mid = idx.get((_clean(md.get("name") or ""), md.get("level"), side))
+                    name = _clean(md.get("name") or "")
+                    mid = self._pick(idx.get((name, md.get("level"), side), []), line)
                     if mid is None and md.get("level") is None:     # lowest tiers come without a level
-                        same = [(k[1], v) for k, v in idx.items() if k[0] == _clean(md.get("name") or "") and k[2] == side]
-                        mid = min(same)[1] if same else None
+                        same = sorted((k[1], v) for k, vs in idx.items() if k[0] == name and k[2] == side for v in vs)
+                        low = [v for lvl, v in same if lvl == same[0][0]] if same else []
+                        mid = self._pick(low, line)
                     ess = False
                     if mid is None:                                  # essence / alloy mods (domain "crafted")
-                        cands = self._essence_index(item.cls).get((_clean(md.get("name") or ""), md.get("level"), side), [])
-                        if len(cands) > 1:
-                            want = _clean(line.get("description", ""))
-                            cands = [c for c in cands if want in _clean(self.coe.mod_text(self.coe.mods[c]))]
-                        if len(cands) == 1:
-                            mid, ess = cands[0], True
+                        mid = self._pick(self._essence_index(item.cls).get((name, md.get("level"), side), []), line)
+                        ess = mid is not None
                     if mid is None:
                         unknown.append(f"{md.get('name')} {tier} lvl{md.get('level')}")
                         item.mods.append(Mod(group=None, mod_id=None, type=side, fractured=dom == "fractured",
